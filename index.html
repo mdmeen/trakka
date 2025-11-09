@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>**TRAKA** - Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="traka-icon-180.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="traka-icon-32.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="light-mode">
+    <header class="app-header">
+        <h1>**TRAKA** 💸</h1>
+        <button id="theme-toggle" class="theme-toggle-btn">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </header>
+
+    <main class="container">
+        <section class="summary-card">
+            <h2>Summary</h2>
+            <div class="balance-stats">
+                <div class="stat-item total-balance">
+                    <h3>Balance</h3>
+                    <p id="balance-amount">$0.00</p>
+                </div>
+                <div class="stat-item income">
+                    <h3>Income</h3>
+                    <p id="income-amount">$0.00</p>
+                </div>
+                <div class="stat-item expenses">
+                    <h3>Expenses</h3>
+                    <p id="expense-amount">$0.00</p>
+                </div>
+            </div>
+            <div class="mini-charts">
+                <div class="mini-chart-container">
+                    <canvas id="miniBarChart"></canvas>
+                </div>
+                <div class="mini-chart-container">
+                    <canvas id="miniPieChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="add-transaction-section">
+            <h2>➕ Add New Transaction</h2>
+            <form id="transaction-form" class="transaction-form">
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="e.g., Coffee, Salary" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount ($)</label>
+                    <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        </select>
+                </div>
+
+                <div class="form-type-toggle">
+                    <button type="button" class="toggle-btn active" data-type="expense" id="expense-toggle">Expense</button>
+                    <button type="button" class="toggle-btn" data-type="income" id="income-toggle">Income</button>
+                    <input type="hidden" id="type" value="expense"> </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn add-btn">Add Transaction</button>
+                </div>
+            </form>
+        </section>
+        
+        <section class="main-chart-section">
+            <h2>📊 Transaction Analysis</h2>
+            <div class="chart-controls">
+                <div class="filter-group">
+                    <label for="timeframe-filter">Timeframe:</label>
+                    <select id="timeframe-filter">
+                        <option value="30">Last 30 Days</option>
+                        <option value="7">Last 7 Days</option>
+                        <option value="365">Last 365 Days</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+                <div class="filter-group date-range-inputs hidden" id="date-range-group">
+                    <label for="start-date">Start:</label>
+                    <input type="date" id="start-date">
+                    <label for="end-date">End:</label>
+                    <input type="date" id="end-date">
+                </div>
+                <div class="filter-group">
+                    <label for="category-filter">Category:</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        </select>
+                </div>
+            </div>
+            <div class="main-chart-container">
+                <canvas id="mainBarChart"></canvas>
+            </div>
+        </section>
+
+        <section class="transaction-list-section">
+            <h2>📋 History</h2>
+            <ul id="transaction-list" class="transaction-list">
+                </ul>
+        </section>
+
+        <section class="data-management-section">
+            <h2>🗃️ Data Management</h2>
+            <div class="form-actions" style="margin-top: 10px;">
+                <button id="export-btn" class="btn btn-secondary">
+                    <span role="img" aria-label="Download">⬇️</span> Backup Data
+                </button>
+                
+                <button id="import-trigger-btn" class="btn btn-secondary">
+                    <span role="img" aria-label="Upload">⬆️</span> Restore Data
+                </button>
+                
+                <input type="file" id="import-file-input" accept="application/json" style="display: none;">
+
+                 <button type="button" class="btn clear-btn" id="clear-all-btn">Clear All Data</button>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="app-footer">
+        <p>Offline only. Data stored securely in your browser's Local Storage.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+:root {
+    /* Default Light Mode Colors */
+    --primary-color: #4CAF50; /* Green */
+    --primary-dark: #388E3C;
+    --background-color: #f4f7f6;
+    --card-background: #ffffff;
+    --text-color: #333333;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --income-color: #2196F3; /* Blue */
+    --expense-color: #FF7043; /* Orange */
+    --delete-color: #E57373; /* Red */
+}
+
+/* Dark Mode Overrides */
+.dark-mode {
+    --primary-color: #4db6ac; /* Teal */
+    --primary-dark: #00897b;
+    --background-color: #1a1a2e;
+    --card-background: #2a2a4a;
+    --text-color: #e0e0e0;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --income-color: #64B5F6;
+    --expense-color: #FFAB91;
+    --delete-color: #EF9A9A;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: grid;
+    gap: 20px;
+}
+
+/* --- Grid Layout (Adjusted for Data Management Section) --- */
+@media (min-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-areas:
+            "summary form form"
+            "chart chart chart"
+            "list list data-management"; 
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .container {
+        grid-template-columns: 2fr 1.5fr;
+        grid-template-areas:
+            "summary form"
+            "chart chart"
+            "list list"
+            "data-management data-management";
+    }
+}
+
+@media (max-width: 767px) {
+    .container {
+        grid-template-areas:
+            "summary"
+            "form"
+            "chart"
+            "list"
+            "data-management";
+    }
+}
+
+.summary-card { grid-area: summary; display: flex; flex-direction: column; }
+.add-transaction-section { grid-area: form; }
+.main-chart-section { grid-area: chart; }
+.transaction-list-section { grid-area: list; }
+.data-management-section { grid-area: data-management; }
+
+
+/* --- Header & Footer --- */
+.app-header {
+    background: var(--card-background);
+    padding: 15px 20px;
+    box-shadow: 0 2px 4px var(--shadow-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-header h1 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+}
+
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: transform 0.2s;
+    color: var(--text-color);
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+.app-footer {
+    grid-area: footer;
+    text-align: center;
+    padding: 15px;
+    color: var(--text-color);
+    opacity: 0.7;
+    font-size: 0.9em;
+}
+
+/* --- General Section Styles --- */
+section {
+    background: var(--card-background);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+h2 {
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+/* --- Summary Card --- */
+.balance-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-item h3 {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.stat-item p {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.total-balance {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.income {
+    border: 1px solid var(--income-color);
+    color: var(--income-color);
+}
+
+.expenses {
+    border: 1px solid var(--expense-color);
+    color: var(--expense-color);
+}
+
+.mini-charts {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.mini-chart-container {
+    flex: 1;
+    max-height: 150px;
+}
+
+/* --- Form Styles --- */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* Toggle Buttons */
+.form-type-toggle {
+    display: flex;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background: var(--card-background);
+    color: var(--text-color);
+    transition: background-color 0.2s, color 0.2s;
+    font-weight: bold;
+}
+
+#expense-toggle.active {
+    background-color: var(--expense-color);
+    color: white;
+    border-color: var(--expense-color);
+}
+
+#income-toggle.active {
+    background-color: var(--income-color);
+    color: white;
+    border-color: var(--income-color);
+}
+
+/* Action Buttons */
+.form-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s, transform 0.2s;
+    flex: 1;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.add-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-secondary { /* Style for Export/Import buttons */
+    background-color: var(--text-color);
+    color: var(--card-background);
+    flex: none; /* Do not stretch as much as primary buttons */
+}
+
+.clear-btn {
+    background-color: var(--delete-color);
+    color: white;
+    flex: none;
+}
+
+/* --- Main Chart & Controls --- */
+.chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: flex-end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+}
+
+.filter-group label {
+    margin-bottom: 5px;
+}
+
+.date-range-inputs {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.date-range-inputs input {
+    flex: 1;
+    min-width: 100px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.main-chart-container {
+    max-height: 400px;
+    width: 100%;
+}
+
+
+/* --- Transaction List --- */
+.transaction-list {
+    list-style: none;
+    padding: 0;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px var(--shadow-color);
+    border-left: 5px solid;
+    transition: background-color 0.2s;
+}
+
+.income-item {
+    border-left-color: var(--income-color);
+}
+
+.expense-item {
+    border-left-color: var(--expense-color);
+}
+
+.transaction-details {
+    flex-grow: 1;
+}
+
+.transaction-details h4 {
+    margin: 0;
+    font-size: 1.1em;
+}
+
+.transaction-details small {
+    display: block;
+    opacity: 0.7;
+    font-size: 0.85em;
+}
+
+.transaction-amount {
+    font-weight: bold;
+    font-size: 1.2em;
+    min-width: 80px;
+    text-align: right;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--delete-color);
+    font-size: 1.2em;
+    cursor: pointer;
+    margin-left: 15px;
+    transition: transform 0.2s;
+}
+
+.delete-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+    .balance-stats { flex-direction: column; }
+    .chart-controls { flex-direction: column; align-items: stretch; }
+    .filter-group { min-width: 100%; }
+    .date-range-inputs { flex-direction: column; gap: 5px; }
+    .date-range-inputs input { width: 100%; }
+    /* Data management buttons stacked on mobile */
+    .data-management-section .form-actions { flex-direction: column; }
+}
+
+/* Ensure chart canvas respects container size */
+.main-chart-container canvas {
+    max-width: 100%;
+    height: auto;
+}
